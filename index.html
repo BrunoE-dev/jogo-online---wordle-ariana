@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArianaWordle - Guess Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    background-image: url('imagens/Gradiente_1080p_VERTICAL.png');
+    background-size: cover;
+    background-position: center;
+  }
+</style>
+</head>
+<body>
+    
+    <header>
+        <h1>ArianaWordle</h1>
+        <p>Adivinhe a música da Ariana do dia! Você tem 6 tentativas.</p>
+        <button id="botao-regras" type="button" aria-label="Como jogar">?</button>
+
+<div id="regras-overlay" class="overlay" aria-hidden="true">
+  <div class="popup" role="dialog" aria-modal="true" aria-labelledby="regras-titulo">
+    <button class="popup-fechar" id="regras-fechar" type="button" aria-label="Fechar">×</button>
+
+    <h2 id="regras-titulo">Como jogar</h2>
+
+    <ol>
+      <li>Adivinhe a <strong>música do dia</strong> — você tem até <strong>6 tentativas</strong>.</li>
+      <li>Digite o nome e aperte <strong>enviar</strong>; a lista de sugestões ajuda nos nomes.</li>
+      <li>Cada palpite que você fizer mostrará 5 dicas: Nome, Álbum, Faixa, Duração e Colaboração.</li>
+      <li>Nas colunas com número, a seta <strong>↑</strong> (pra cima) significa que o valor é maior e <strong>↓</strong> (pra baixo), menor.</li>
+      <li>E uma música diferente por dia, atualiza à meia-noite. O contador mostra quanto tempo falta.</li>
+    </ol>
+
+    <div class="legenda">
+      <div><span class="bolha b-verde"></span> Verde = exato / igual</div>
+      <div><span class="bolha b-amarelo"></span> Amarelo = próximo (álbum vizinho, faixa ±2, duração ±30 s)</div>
+      <div><span class="bolha b-cinza"></span> Cinza = longe / errado</div>
+    </div>
+
+  </div>
+</div>
+
+    </header>
+
+    <div class="legenda">
+    <span><i class="bolha c-verde"></i> exato / igual</span>
+    <span><i class="bolha c-amarelo"></i> próximo</span>
+    <span><i class="bolha c-cinza"></i> longe / errado</span>
+  </div>
+  
+  <aside class="carrossel" id="carrossel-esq" aria-hidden="true">
+    <div class="faixa">
+      <img src="imagens/ariana grande yours truly album cover.jpg" alt="Capa do álbum Petal">
+    <img src="imagens/Album Cover _ Ariana Grande - My Everything (Deluxe).jpg" alt="Capa do álbum My Everything">
+    <img src="imagens/Ariana Grande - Dangerous Woman.jpg" alt="Capa do álbum Dangerous Woman" >
+    <img src="imagens/Album Cover _ Ariana Grande - Sweetener.jpg" alt="Capa do álbum Sweetener" >
+    <img src="imagens/tun.jpg" alt="Capa do álbum tun" >
+    <img src="imagens/positions album cover.jpg" alt="Capa do álbum positions" >
+    <img src="imagens/eternyyy.jpg" alt="Capa do álbum eternyyy" >
+    <img src="imagens/Ariana Grande Eternal Sunshine Deluxe - Capa do Álbum.jpg" alt="Capa do álbum Eternal Sunshine" >
+    <img src="imagens/Ariana Grande Petal.jpg" alt="Capa do álbum Petal" >
+    <img src="imagens/Ariana Grande Petal.jpg" alt="Capa do álbum Petal" >
+
+    </div>
+
+  </aside>
+
+  <main>
+    <div id="board">
+      <div class="linha cabecalho">
+        <div class="cel nome">Nome</div>
+        <div class="cel">Álbum</div>
+        <div class="cel">Faixa</div>
+        <div class="cel">Duração</div>
+        <div class="cel">Feat.</div>
+      </div>
+    </div>
+
+     <form id="formulario" autocomplete="off">
+      <form id="formulario" autocomplete="off">
+  <input id="palpite" list="nomes" type="text"
+         placeholder="Digite o nome da música..." spellcheck="false">
+  <button type="submit">Enviar</button>
+</form>
+
+<!-- sugestões: o jogo.js preenche cada <option> com uma música -->
+<datalist id="nomes"></datalist>
+
+<p id="mensagem"></p>
+
+<p id="contador" class="contador"></p>
+      
+  </main>
+
+  <aside class="carrossel" id="carrossel-dir" aria-hidden="true">
+  <div class="faixa"> 
+    
+    <img src="imagens/Ariana Grande Petal.jpg" alt="Capa do álbum Petal" >
+    <img src="imagens/Ariana Grande Eternal Sunshine Deluxe - Capa do Álbum.jpg" alt="Capa do álbum Eternal Sunshine" >
+    <img src="imagens/eternyyy.jpg" alt="Capa do álbum eternyyy" >
+    <img src="imagens/positions album cover.jpg" alt="Capa do álbum positions" >
+    <img src="imagens/tun.jpg" alt="Capa do álbum tun" >
+    <img src="imagens/Album Cover _ Ariana Grande - Sweetener.jpg" alt="Capa do álbum Sweetener" >
+    <img src="imagens/Ariana Grande - Dangerous Woman.jpg" alt="Capa do álbum Dangerous Woman" >
+    <img src="imagens/Album Cover _ Ariana Grande - My Everything (Deluxe).jpg" alt="Capa do álbum My Everything">
+    <img src="imagens/ariana grande yours truly album cover.jpg" alt="Capa do álbum Petal">
+   
+    
+    
+</div>
+</aside>
+
+   <script src="dados.js"></script>
+
+    <script src="jogo.js"></script>
+</body>
+
+
+<div class="fundo-escuro" aria-hidden="true"></div>
+</html>
